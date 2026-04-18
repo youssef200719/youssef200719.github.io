@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>happy birthday 💗</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff0f3;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #e85d75;
+      margin-bottom: 10px;
+      font-size: 1.8rem;
+    }
+
+    .name {
+      margin-bottom: 20px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .note {
+      margin-bottom: 20px;
+      color: #666;
+    }
+
+    button {
+      background: #e85d75;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.1s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    /* message animation */
+    .message {
+      margin-top: 20px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+      color: #444;
+      pointer-events: none;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* emoji pop */
+    .pop {
+      position: fixed;
+      font-size: 20px;
+      pointer-events: none;
+      animation: popAnim 0.8s ease forwards;
+    }
+
+    @keyframes popAnim {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>happy birthday katkoutiiiii💗</h1>
+    <div class="name">Yee a8la m3ndi Ameni 💗</div>
+
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="birthday">
+
+    <div class="note">you make my days better 💗</div>
+
+    <button onclick="showMsg()">click babyyyy 💗</button>
+
+    <div id="msg" class="message">
+      <p>i really love you</p>
+      <p>reallyyyyy muchhhhhh 😭</p>
+      <p>you make my life better just by being in it 🥹</p>
+      <p>happy birthday my shaylaa</p>
+      <br>
+      <p>MWAHHHHHHHHHHHHHH!</p>
+    </div>
+  </div>
+
+  <script>
+    function showMsg() {
+      const msg = document.getElementById("msg");
+      msg.classList.add("show");
+
+      // emoji pop
+      const emoji = document.createElement("div");
+      emoji.innerText = ["😭","💗","🥹","👅"][Math.floor(Math.random()*4)];
+      emoji.classList.add("pop");
+
+      const btn = document.querySelector("button").getBoundingClientRect();
+      emoji.style.left = btn.left + btn.width/2 + "px";
+      emoji.style.top = btn.top + "px";
+
+      document.body.appendChild(emoji);
+
+      setTimeout(() => emoji.remove(), 800);
+    }
+  </script>
+
+</body>
+</html>
